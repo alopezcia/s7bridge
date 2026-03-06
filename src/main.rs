@@ -1,4 +1,6 @@
+mod config;
 mod models;
+
 use sqlx::sqlite::SqlitePoolOptions;
 
 #[tokio::main]

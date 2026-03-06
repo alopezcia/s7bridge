@@ -1,0 +1,14 @@
+[http]
+bind = "0.0.0.0:8080"
+username = "admin"
+password_hash = "" # run: s7bridge --set-password
+
+[opcua]
+endpoint = "opc.tcp://0.0.0.0:4840/s7bridge"
+security_mode = "None"
+
+[database]
+path = "/var/lib/s7bridge/config.db"
+
+[log]
+level = "info"
