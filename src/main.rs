@@ -1,4 +1,5 @@
 mod config;
+mod db;
 mod models;
 
 use sqlx::sqlite::SqlitePoolOptions;
