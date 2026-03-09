@@ -5,6 +5,7 @@ mod http;
 mod tag_bus;
 mod plc_actor;
 mod opcua_server;
+mod supervisor;
 
 use sqlx::sqlite::SqlitePoolOptions;
 
