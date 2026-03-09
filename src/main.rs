@@ -2,6 +2,7 @@ mod config;
 mod db;
 mod models;
 mod http;
+mod tag_bus;
 
 use sqlx::sqlite::SqlitePoolOptions;
 
