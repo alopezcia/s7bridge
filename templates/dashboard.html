@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<h1>Dashboard</h1>
+<table>
+    <thead>
+        <tr>
+            <th>PLC</th>
+            <th>IP</th>
+            <th>Tags</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for row in rows %}
+        <tr>
+            <td>{{ row.plc.name }}</td>
+            <td>{{ row.plc.ip }}:{{ row.plc.port }}</td>
+            <td>{{ row.tag_count }}</td>
+            <td>{% if row.online %}<span class="online">Online</span>{% else %}<span class="offline">Offline</span>{%
+                endif %}</td>
+            <td><a class="btn btn-secondary" href="/plcs/{{ row.plc.id }}/tags">Tags</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

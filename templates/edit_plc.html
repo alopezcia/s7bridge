@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Edit PLC{% endblock %}
+{% block content %}
+<h1>Edit PLC: {{ plc.name }}</h1>
+<div class="card">
+    <form method="POST" action="/plcs/{{ plc.id }}">
+        <div class="form-group">
+            <label>Name</label><input name="name" value="{{plc.name }}" required>
+        </div>
+        <div class="form-group">
+            <label>IP Address</label><input name="ip" value="{{plc.ip }}" required>
+        </div>
+        <div class="form-group"><label>Port</label><input name="port" type="number" value="{{ plc.port }}"></div>
+        <div class="form-group"><label>Rack</label><input name="rack" type="number" value="{{ plc.rack }}"></div>
+        <div class="form-group"><label>Slot</label><input name="slot" type="number" value="{{ plc.slot }}"></div>
+        <div class="form-group"><label>Poll Interval (ms)</label><input name="poll_interval_ms" type="number"
+                value="{{ plc.poll_interval_ms }}"></div>
+        <div class="form-group">
+            <label><input type="checkbox" name="enabled" value="on" {% if plc.enabled %}checked{% endif %}>
+                Enabled</label>
+        </div>
+        <button class="btn btn-primary" type="submit">Save</button>
+        <a class="btn btn-secondary" href="/plcs">Cancel</a>
+    </form>
+</div>
+{% endblock %}

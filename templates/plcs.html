@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}PLCs{% endblock %}
+{% block content %}
+<h1>PLCs</h1>
+<div class="card">
+    <h2>Add PLC</h2>
+    <form method="POST" action="/plcs">
+        <div class="form-group"><label>Name</label><input name="name" required></div>
+        <div class="form-group"><label>IP Address</label><input name="ip" required>
+        </div>
+        <div class="form-group"><label>Port</label><input name="port" type="number" value="102"></div>
+        <div class="form-group"><label>Rack</label><input name="rack" type="number" value="0"></div>
+        <div class="form-group"><label>Slot</label><input name="slot" type="number" value="1"></div>
+        <div class="form-group"><label>Poll Interval (ms)</label><input name="poll_interval_ms" type="number"
+                value="500"></div>
+        <button class="btn btn-primary" type="submit">Add PLC</button>
+    </form>
+</div>
+<table>
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>IP</th>
+            <th>Rack/Slot</th>
+            <th>Poll ms</th>
+            <th>Enabled</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for plc in plcs %}
+        <tr>
+            <td>{{ plc.name }}</td>
+            <td>{{ plc.ip }}:{{ plc.port }}</td>
+            <td>{{ plc.rack }}/{{ plc.slot }}</td>
+            <td>{{ plc.poll_interval_ms }}</td>
+            <td>{% if plc.enabled %}Yes{% else %}No{% endif %}</td>
+            <td>
+                <a class="btn btn-secondary" href="/plcs/{{ plc.id }}/edit">Edit</a>
+                <a class="btn btn-secondary" href="/plcs/{{ plc.id }}/tags">Tags</a>
+                <form class="inline" method="POST" action="/plcs/{{ plc.id }}/delete"
+                    onsubmit="return confirm('Delete PLC and all tags?')">
+                    <button class="btn btn-danger" type="submit">Delete</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

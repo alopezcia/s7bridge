@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Tags — {{ plc.name }}{% endblock %}
+{% block content %}
+<h1>Tags: {{ plc.name }}</h1>
+<p><a class="btn btn-secondary" href="/plcs">← Back to PLCs</a></p>
+<div class="card">
+    <h2>Add Tag</h2>
+    <form method="POST" action="/plcs/{{ plc.id }}/tags">
+        <div class="form-group"><label>Name</label><input name="name" required></div>
+        <div class="form-group"><label>DB Number</label><input name="s7_db" type="number" value="1"></div>
+        <div class="form-group"><label>Offset (0.0–0.7 for bits)</label><input name="s7_offset" type="number" step="0.1"
+                value="0.0"></div>
+        <div class="form-group">
+            <label>Type</label>
+            <select name="s7_type">
+                <option>BOOL</option>
+                <option>INT</option>
+                <option>DINT</option>
+                <option>REAL</option>
+                <option>WORD</option>
+                <option>DWORD</option>
+            </select>
+        </div>
+        <div class="form-group"><label>Deadband (0 = any change)</label><input name="deadband" type="number" step="0.01"
+                value="0.0"></div>
+        <button class="btn btn-primary" type="submit">Add Tag</button>
+    </form>
+</div>
+<table>
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>DB</th>
+            <th>Offset</th>
+            <th>Type</th>
+            <th>Deadband</th>
+            <th>Enabled</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for tag in tags %}
+        <tr>
+            <td>{{ tag.name }}</td>
+            <td>{{ tag.s7_db }}</td>
+            <td>{{ tag.s7_offset }}</td>
+            <td>{{ tag.s7_type }}</td>
+            <td>{{ tag.deadband }}</td>
+            <td>{% if tag.enabled %}Yes{% else %}No{% endif %}</td>
+            <td>
+                <a class="btn btn-secondary" href="/tags/{{ tag.id }}/edit">Edit</a>
+                <form class="inline" method="POST" action="/tags/{{ tag.id }}/delete"
+                    onsubmit="return confirm('Delete tag?')">
+                    <button class="btn btn-danger" type="submit">Delete</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
