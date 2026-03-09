@@ -3,6 +3,7 @@ mod db;
 mod models;
 mod http;
 mod tag_bus;
+mod plc_actor;
 
 use sqlx::sqlite::SqlitePoolOptions;
 
