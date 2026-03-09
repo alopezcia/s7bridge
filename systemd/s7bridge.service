@@ -1,0 +1,15 @@
+[Unit]
+Description=S7Bridge PLC-to-OPC-UA gateway
+After=network.target
+
+[Service]
+Type=simple
+User=s7bridge
+ExecStart=/usr/local/bin/s7bridge --config /etc/s7bridge/config.toml
+Restart=on-failure
+RestartSec=5s
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
