@@ -4,6 +4,7 @@ mod models;
 mod http;
 mod tag_bus;
 mod plc_actor;
+mod opcua_server;
 
 use sqlx::sqlite::SqlitePoolOptions;
 
