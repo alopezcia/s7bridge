@@ -8,10 +8,9 @@ openssl = { version = "0.10", features = ["vendored"] }
 tokio = { version = "1", features = ["full"] }
 s7 = "0.1"
 opcua = { version = "0.12", features = ["server"] }
-axum = "0.7"
-askama = { version = "0.12", features = ["with-axum"] }
-sqlx = { version = "0.7", features = ["sqlite", "runtime-tokio",
-"migrate"] }
+axum = "0.8"
+askama = "0.13"
+sqlx = { version = "0.7", features = ["sqlite", "runtime-tokio", "migrate"] }
 bcrypt = "0.15"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
